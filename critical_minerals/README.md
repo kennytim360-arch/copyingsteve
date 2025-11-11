@@ -96,6 +96,58 @@ python seed.py --sample-data
 python seed.py
 ```
 
+## Data Collection
+
+### ⚡ AI-Assisted Data Collection (Recommended)
+
+**The system does NOT automatically scrape live data.** Instead, we use a streamlined AI-assisted workflow that takes **5-7 minutes daily** vs. 2+ hours of manual data entry.
+
+**Quick Start:**
+1. Copy the prompt from `AI_DATA_COLLECTION_PROMPT.txt`
+2. Run it in Claude/ChatGPT/Grok (AI searches and formats data)
+3. Save AI output to `ai_data_output.py`
+4. Run: `python verify_ai_data.py` (verify data quality)
+5. Run: `python ai_import.py` (import to database)
+6. Run: `python main.py --manual` (generate signals)
+
+**📖 See [AI_DATA_COLLECTION_GUIDE.md](AI_DATA_COLLECTION_GUIDE.md) for complete instructions**
+
+**Why AI-assisted?**
+- ✅ AI structures data perfectly for the database
+- ✅ You verify sources (no hallucinations)
+- ✅ No complex scrapers to maintain
+- ✅ Works with paywalled content (you copy-paste)
+- ✅ 5-7 minutes daily vs. 2+ hours manual entry
+
+**The AI is your data compilation layer, not your data source.**
+
+### Manual Data Entry (Alternative)
+
+If you prefer not to use AI, you can manually enter data:
+
+```python
+from database import Database
+
+with Database() as db:
+    # Add policy event
+    db.save_policy_event(
+        ticker='MP',
+        event_type='section_232_tariff',
+        event_date='2025-11-12',
+        source_url='https://ustr.gov/...',
+        source_quote='25% tariff on rare earth imports'
+    )
+
+    # Add institutional holding
+    db.save_institutional_holding(
+        ticker='UUUU',
+        filing_date='2025-11-10',
+        institution='BlackRock',
+        stake_percent=11.2,
+        source_type='13f'
+    )
+```
+
 ## Usage
 
 ### Manual Execution

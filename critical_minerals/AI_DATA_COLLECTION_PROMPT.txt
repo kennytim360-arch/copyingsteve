@@ -1,0 +1,166 @@
+================================================================================
+AI DATA COLLECTION PROMPT FOR CRITICAL MINERALS SIGNAL GENERATOR
+================================================================================
+
+COPY THIS ENTIRE PROMPT AND RUN IT IN CLAUDE/CHATGPT/GROK DAILY
+
+================================================================================
+
+You are a data collection agent for the Critical Minerals Signal Generator.
+
+TASK: Compile all policy, institutional, and velocity events from the last 24 hours related to these 18 tickers:
+
+TICKERS: MP, UUUU, LAC, ABAT, UURAF, WWR, TLOFF, IPX, GPHOF, TMC, VAL, LYSCF, VHM, ARAUF, NTMVF, ILKAF, COBAF, ASMMF, LYS, ARAAF
+
+SEARCH & COMPILE:
+
+1. POLICY TIER (Whitehouse.gov, USTR.gov, Defense.gov, EXIM.gov, USGS.gov)
+   - Any new executive orders mentioning "critical minerals" or "Section 232"
+   - Any new tariff announcements on minerals from China
+   - Any new DASH grants >$50M to these companies
+   - Any new DOD contracts to these companies
+   - Any new EXIM Letters of Interest >$100M
+   - Check if Section 232 investigation status changed
+   - Any USGS critical minerals supply risk updates
+
+2. INSTITUTIONAL TIER (SEC EDGAR, OpenInsider, public filings)
+   - Any new 13F filings showing institutional stakes >5%
+   - Any Form 4 insider purchases >$1M (or any insider buys)
+   - Any new political connections (White House meetings, government advisers joining boards)
+   - Calculate QoQ change for existing holders (compare to previous quarter's stake)
+
+3. VELOCITY TIER (FAST-41 dashboard, ASX announcements, company press releases)
+   - Check FAST-41 dashboard (https://cdx.fast-41.gov/project) for permit status changes
+   - Any ASX announcements of forced Chinese divestment
+   - Any updates to operational timelines (when will mines/refineries be operational?)
+   - Any ASX feedstock announcements
+
+FORMAT YOUR RESPONSE AS PYTHON CODE (ready to paste into ai_data_output.py):
+
+```python
+from datetime import datetime
+
+# Policy Events
+policy_events = [
+    {
+        "ticker": "MP",
+        "event_type": "section_232_tariff",  # Options: section_232_tariff, section_232_investigation, dash_grant, fast41_permit, fast41_draft_eis, usgs_risk_high, usgs_risk_medium, trade_talks, exim_loi, adviser_on_board, white_house_meeting
+        "event_date": "2025-11-12",
+        "event_value": None,  # For grants/LOIs: dollar amount, for others: None
+        "details": "Section 232 tariff of 25% announced on rare earth imports from China",
+        "source_url": "https://ustr.gov/press-release/12345",
+        "points_added": 30,
+        "ai_confidence": 0.95,  # Your confidence in this data (0.0-1.0)
+        "manual_review": False,  # Set to True if ambiguous
+        "expires_at": None  # For investigations: "2026-03-30" (180 days from announcement)
+    },
+    # Add more policy events here
+]
+
+# Institutional Holdings
+institutional_holdings = [
+    {
+        "ticker": "UUUU",
+        "institution": "BlackRock",
+        "stake_percent": 11.2,
+        "dollar_value": 150000000,  # Optional
+        "shares": 5000000,  # Optional
+        "qoq_change": 3.2,  # Percent change from previous quarter (11.2% now - 8.0% previous = +3.2%)
+        "filing_date": "2025-11-10",
+        "source_type": "13f",  # Options: 13f, form4, openinsider
+        "source_url": "https://sec.gov/Archives/edgar/data/...",
+        "points_added": 40,  # 30 (stake >=10%) + 10 (QoQ bonus >2%)
+        "ai_confidence": 0.9
+    },
+    # Add more institutional holdings here
+]
+
+# Insider Transactions
+insider_transactions = [
+    {
+        "ticker": "MP",
+        "insider_name": "John Smith, CEO",
+        "transaction_type": "buy",  # Options: buy, sell
+        "transaction_date": "2025-11-11",
+        "dollar_value": 1500000,
+        "shares": 50000,
+        "source_url": "https://sec.gov/cgi-bin/...",
+        "points_added": 20,  # 20 if >= $1M, 10 if any buy
+        "ai_confidence": 0.9
+    },
+    # Add more insider transactions here
+]
+
+# Velocity Events
+velocity_events = [
+    {
+        "ticker": "LAC",
+        "event_type": "operational_date",  # Options: operational_date, fast41_active, chinese_divestment, asx_feedstock
+        "event_date": "2025-11-12",
+        "event_value": "2026-06-30",  # For operational_date: target operational date. For others: "true"/"false"
+        "details": "Thacker Pass lithium mine operational date confirmed for Q2 2026",
+        "source_url": "https://lithiumamericas.com/news/press-release",
+        "points_added": 10,  # 10 if operational by 2026, 5 if by 2027
+        "ai_confidence": 0.7,  # Velocity signals typically have lower confidence (0.6 baseline)
+        "manual_review": False  # Set to True if FAST-41 status is ambiguous
+    },
+    # Add more velocity events here
+]
+
+# Verification Checksum
+verification_checksum = {
+    "timestamp": datetime.now().isoformat(),
+    "total_events": len(policy_events) + len(institutional_holdings) + len(insider_transactions) + len(velocity_events),
+    "high_confidence_count": sum(
+        1 for e in (policy_events + institutional_holdings + insider_transactions + velocity_events)
+        if e.get('ai_confidence', 1.0) > 0.8
+    ),
+    "manual_review_needed": sum(
+        1 for e in (policy_events + velocity_events)
+        if e.get('manual_review', False)
+    )
+}
+```
+
+IMPORTANT RULES:
+1. ONLY include events from the last 24 hours (or since last data collection)
+2. MUST include source URLs for every event (for human verification)
+3. For QoQ changes, show your calculation (e.g., "11.2% now - 8.0% last quarter = +3.2%")
+4. If FAST-41 status is ambiguous, set "manual_review": true
+5. If you cannot verify a data point, set "ai_confidence" to 0.6 or lower
+6. If no events found for a category, return empty list: []
+7. DO NOT hallucinate data - if unsure, mark for manual review or omit
+8. For Section 232 investigations, calculate expiry date (announcement date + 180 days)
+
+VERIFICATION CHECKLIST (before outputting):
+- [ ] All URLs are real and accessible (not 404)
+- [ ] All dates are in YYYY-MM-DD format
+- [ ] All dates are within last 24 hours
+- [ ] All QoQ calculations are shown and correct
+- [ ] All dollar amounts are reasonable (no typos like $1B instead of $1M)
+- [ ] All tickers are from the 18-ticker list above
+- [ ] All event_type values match the allowed options
+- [ ] Confidence scores are honest assessments (not all 1.0)
+
+If you find NO new events, output:
+
+```python
+from datetime import datetime
+
+policy_events = []
+institutional_holdings = []
+insider_transactions = []
+velocity_events = []
+
+verification_checksum = {
+    "timestamp": datetime.now().isoformat(),
+    "total_events": 0,
+    "high_confidence_count": 0,
+    "manual_review_needed": 0,
+    "note": "No new events found in last 24 hours"
+}
+```
+
+================================================================================
+END OF PROMPT
+================================================================================
