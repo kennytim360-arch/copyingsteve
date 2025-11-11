@@ -1,0 +1,228 @@
+# Critical Minerals Signal Generator - Configuration File
+# Version 1.1
+
+# Ticker Universe
+ticker_universe:
+  core:
+    - MP
+    - UUUU
+    - LAC
+    - ABAT
+  contenders:
+    - UURAF
+    - WWR
+    - TLOFF
+    - IPX
+    - GPHOF
+  speculative:
+    - TMC
+    - VAL
+  asx_feedstock:
+    - LYSCF
+    - VHM
+    - ARAUF
+    - NTMVF
+    - ILKAF
+    - COBAF
+    - ASMMF
+    - LYS
+    - ARAAF
+
+# ASX Tickers (for specific rules)
+asx_tickers:
+  - LYSCF
+  - VHM
+  - ARAUF
+  - NTMVF
+  - ILKAF
+  - COBAF
+  - ASMMF
+  - LYS
+  - ARAAF
+
+# Data Sources
+data_sources:
+  tier1_policy:
+    frequency: "daily_06:00_et"
+    confidence: 1.0
+    sources:
+      whitehouse_rss: "https://www.whitehouse.gov/briefing-room/presidential-actions/rss"
+      ustr_press: "https://ustr.gov/about-us/policy-offices/press-office/press-releases"
+      defense_contracts: "https://www.defense.gov/News/Contracts/"
+      exim_news: "https://www.exim.gov/news"
+      usgs_mineral: "https://www.usgs.gov/news/national-news-release"
+
+  tier2_institutional:
+    frequency: "daily_21:00_et"
+    confidence: 0.9
+    sources:
+      sec_13f: "https://www.sec.gov/edgar/searchedgar/13f"
+      sec_form4: "https://www.sec.gov/edgar/searchedgar/companysearch"
+      openinsider: "https://openinsider.com"
+
+  tier3_velocity:
+    frequency: "weekly_monday_06:00_et"
+    confidence: 0.6
+    sources:
+      fast41_dashboard: "https://cdx.fast-41.gov/project"
+      asx_announcements: "https://www.asx.com.au/asx/announcements"
+
+# Signal Thresholds
+signal_thresholds:
+  ultra_buy: 90
+  buy_signal: 75
+  watch_signal: 60
+  hold_signal: 40
+  avoid_signal: 20
+  strong_avoid: 0
+
+# Portfolio Constraints
+portfolio_constraints:
+  max_positions: 5
+  sector_limits:
+    us_refiner: 1  # MP or UUUU
+    asx_feedstock: 1  # Lynas, VHM, Arafura
+    lithium: 1  # LAC or ABAT
+    graphite: 1  # WWR or GPHOF
+    deepsea: 1  # TMC or VAL
+    uranium: 1  # UUUU only
+
+# ASX-Specific Rules
+asx_rules:
+  exit_date: "2026-10-01"  # US/Eastern timezone
+  warning_start: "2026-07-01"  # 3-month warning
+  trade_talk_override_days: 7  # Hard avoid during trade talks
+
+# Time Decay Rules
+time_decay:
+  section_232_investigation_expiry: 180  # days
+  institutional_decay_days: 90  # days without new buying
+  institutional_decay_multiplier: 0.7
+  signal_warning_days: 7
+  signal_downgrade_days: 30
+
+# Scoring Configuration
+scoring:
+  # Tier 1: Policy (0-30 points)
+  policy:
+    section_232_tariff: 30
+    section_232_investigation: 10
+    dash_grant_high: 30  # >= $50M
+    dash_grant_threshold: 50000000
+    dash_grant_low: 20  # < $50M
+    fast41_permit_approved: 20
+    fast41_draft_eis: 10
+    usgs_risk_high: 10
+    usgs_risk_medium: 5
+    trade_talk_penalty: -20  # ASX only, within 7 days
+
+  # Tier 2: Institutional (0-40 points)
+  institutional:
+    stake_threshold_high: 10  # percent
+    stake_score_high: 30
+    stake_threshold_medium: 8  # percent
+    stake_score_medium: 20
+    stake_threshold_low: 5  # percent
+    stake_score_low: 10
+    qoq_momentum_threshold: 2  # percent increase
+    qoq_momentum_bonus: 10
+    insider_buy_high: 20  # >= $1M
+    insider_buy_threshold: 1000000
+    insider_buy_low: 10  # any amount
+    adviser_on_board: 20
+    white_house_meeting: 10
+    exim_loi_high: 30  # >= $500M
+    exim_loi_high_threshold: 500000000
+    exim_loi_medium: 20  # >= $100M
+    exim_loi_medium_threshold: 100000000
+    exim_loi_low: 10  # any amount
+
+  # Tier 3: Velocity (0-30 points)
+  velocity:
+    fast41_active_pipeline: 10
+    chinese_forced_divestment: 10  # ASX only
+    operational_2026: 10  # by 2026-12-31
+    operational_2027: 5  # by 2027-12-31
+    asx_feedstock_bonus: 10
+
+  # Bonuses (0-20 points, stackable)
+  bonuses:
+    defense_minerals:  # +10
+      - heavy_rare_earths
+      - cobalt
+      - tungsten
+      - graphite
+    supply_moat_monopoly: 10
+    supply_moat_unique_process: 5
+
+# Defense-relevant minerals mapping
+defense_minerals:
+  MP:
+    - heavy_rare_earths
+  UUUU:
+    - heavy_rare_earths
+  WWR:
+    - graphite
+  GPHOF:
+    - graphite
+  COBAF:
+    - cobalt
+
+# Supply moat mapping
+supply_moats:
+  MP: "MONOPOLY"  # US rare earth monopoly
+  UUUU: "UNIQUE_PROCESS"  # Rare earth separation
+  LYSCF: "MONOPOLY"  # Lynas Australia
+  VHM: "UNIQUE_PROCESS"  # Heavy mineral sands
+
+# Alert Configuration
+alerts:
+  # Discord webhook
+  discord:
+    enabled: true
+    webhook_url: "${DISCORD_WEBHOOK_URL}"  # Set via environment variable
+    urgent_threshold: 90
+    high_threshold: 60
+
+  # Email configuration
+  email:
+    enabled: true
+    smtp_server: "${SMTP_SERVER}"
+    smtp_port: 587
+    smtp_username: "${SMTP_USERNAME}"
+    smtp_password: "${SMTP_PASSWORD}"
+    from_address: "${EMAIL_FROM}"
+    to_addresses:
+      - "${EMAIL_TO}"
+
+  # Alert schedules
+  schedules:
+    urgent: "real_time"  # ULTRA_BUY or EXIT_SIGNAL
+    high: "daily_06:00_et"  # Top 3 BUY/WATCH signals
+    low: "weekly_monday_06:00_et"  # Full digest
+
+  # Digest mode (when >2 urgent alerts in a day)
+  digest_mode:
+    threshold: 2
+    max_display: 3  # Show top 3 only
+
+# Execution Guidance Thresholds
+execution_guidance:
+  low_volume_threshold: 500000
+  low_volume_guidance: "Use limit orders, split into 3+ tranches"
+  medium_volume_threshold: 1000000
+  medium_volume_guidance: "Use limit orders, avoid market orders"
+  high_volume_guidance: "Normal execution acceptable"
+
+# Timezone
+timezone: "US/Eastern"
+
+# Database
+database:
+  path: "critical_minerals.db"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "critical_minerals.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
