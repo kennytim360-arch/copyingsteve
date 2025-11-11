@@ -13,26 +13,26 @@
 
 ### Step 1: Run the AI Prompt (2-3 minutes)
 
-```bash
-# Open the prompt file
-cat AI_DATA_COLLECTION_PROMPT.txt
+```cmd
+REM Open the prompt file
+type AI_DATA_COLLECTION_PROMPT.txt
 ```
 
 Copy the entire prompt and paste it into Claude/ChatGPT/Grok. The AI will search for recent events and format the data.
 
 ### Step 2: Save AI Output (30 seconds)
 
-```bash
-# Create ai_data_output.py with the AI's response
-nano ai_data_output.py
-# Paste the Python code the AI generated
-# Save and exit (Ctrl+X, Y, Enter)
+```cmd
+REM Create ai_data_output.py with the AI's response
+notepad ai_data_output.py
 ```
+- Paste the Python code the AI generated
+- Save (File → Save or Ctrl+S)
 
 ### Step 3: Verify AI Data (1 minute)
 
-```bash
-# Check for issues before importing
+```cmd
+REM Check for issues before importing
 python verify_ai_data.py
 ```
 
@@ -45,8 +45,8 @@ This will:
 
 ### Step 4: Import into Database (30 seconds)
 
-```bash
-# Import the verified data
+```cmd
+REM Import the verified data
 python ai_import.py
 ```
 
@@ -54,8 +54,8 @@ This imports all events into the database.
 
 ### Step 5: Generate Signals (30 seconds)
 
-```bash
-# Run the signal generator
+```cmd
+REM Run the signal generator
 python main.py --manual
 ```
 
@@ -226,12 +226,12 @@ verification_checksum = {
 **Solution**: Use `verify_ai_data.py` and check source URLs
 
 **Verification checklist:**
-```bash
-# Run verification
+```cmd
+REM Run verification
 python verify_ai_data.py
 
-# Spot-check 2-3 source URLs manually
-# Click the URLs and verify the data matches
+REM Spot-check 2-3 source URLs manually
+REM Click the URLs and verify the data matches
 ```
 
 **Red flags:**
@@ -261,7 +261,7 @@ AI will parse your pasted text and structure it correctly.
 ### Before Importing Data
 
 1. **Run verification script:**
-   ```bash
+   ```cmd
    python verify_ai_data.py
    ```
 
@@ -277,22 +277,19 @@ AI will parse your pasted text and structure it correctly.
 
 ### After Importing Data
 
-1. **Check what was imported:**
-   ```bash
-   # View today's policy events
-   sqlite3 critical_minerals.db "SELECT * FROM policy_events WHERE event_date >= date('now')"
-
-   # View today's institutional holdings
-   sqlite3 critical_minerals.db "SELECT * FROM institutional_holdings WHERE filing_date >= date('now')"
+1. **Check what was imported using Python:**
+   ```cmd
+   REM Open Python and check database
+   python -c "import sqlite3; conn = sqlite3.connect('critical_minerals.db'); print(conn.execute('SELECT * FROM policy_events').fetchall())"
    ```
 
 2. **Generate signals and review:**
-   ```bash
+   ```cmd
    python main.py --manual
 
-   # Check top signals make sense
-   # Review score breakdowns
-   # Verify source quotes are accurate
+   REM Check top signals make sense
+   REM Review score breakdowns
+   REM Verify source quotes are accurate
    ```
 
 ---
@@ -316,22 +313,22 @@ This reduces AI workload and focuses on deltas.
 ### Issue: "ai_data_output.py not found"
 
 **Solution:**
-```bash
-# Create the file from template
-cp ai_data_template.py ai_data_output.py
-# Edit with AI's output
-nano ai_data_output.py
+```cmd
+REM Create the file from template
+copy ai_data_template.py ai_data_output.py
+REM Edit with AI's output
+notepad ai_data_output.py
 ```
 
 ### Issue: "Import failed - missing fields"
 
 **Solution:**
-```bash
-# Check what fields are missing
+```cmd
+REM Check what fields are missing
 python verify_ai_data.py
 
-# Edit ai_data_output.py and add missing fields
-nano ai_data_output.py
+REM Edit ai_data_output.py and add missing fields
+notepad ai_data_output.py
 ```
 
 ### Issue: "Source URL not accessible"
@@ -344,12 +341,13 @@ nano ai_data_output.py
 ### Issue: "QoQ calculation seems wrong"
 
 **Solution:**
-```bash
-# Check previous quarter's data
-sqlite3 critical_minerals.db "SELECT * FROM institutional_holdings WHERE ticker='UUUU' ORDER BY filing_date DESC LIMIT 2"
+```cmd
+REM Check previous quarter's data using Python
+python -c "import sqlite3; conn = sqlite3.connect('critical_minerals.db'); print(conn.execute('SELECT * FROM institutional_holdings WHERE ticker=\"UUUU\" ORDER BY filing_date DESC LIMIT 2').fetchall())"
 
-# Verify the calculation manually
-# If wrong, edit ai_data_output.py before importing
+REM Verify the calculation manually
+REM If wrong, edit ai_data_output.py before importing
+notepad ai_data_output.py
 ```
 
 ---
@@ -370,15 +368,15 @@ sqlite3 critical_minerals.db "SELECT * FROM institutional_holdings WHERE ticker=
 
 **Every morning (06:00 ET):**
 
-- [ ] Open `AI_DATA_COLLECTION_PROMPT.txt`
+- [ ] Open `AI_DATA_COLLECTION_PROMPT.txt` (type AI_DATA_COLLECTION_PROMPT.txt)
 - [ ] Copy prompt into Claude/ChatGPT/Grok
-- [ ] Save AI output to `ai_data_output.py`
+- [ ] Save AI output to `ai_data_output.py` (notepad ai_data_output.py)
 - [ ] Run: `python verify_ai_data.py`
 - [ ] Review warnings, spot-check 2-3 URLs
 - [ ] Run: `python ai_import.py`
 - [ ] Run: `python main.py --manual`
 - [ ] Check alerts (Discord/Email)
-- [ ] Archive: `mv ai_data_output.py archive/ai_data_$(date +%Y%m%d).py`
+- [ ] Optional: Archive today's file for reference
 
 **Time: 5-7 minutes**
 
@@ -402,23 +400,23 @@ sqlite3 critical_minerals.db "SELECT * FROM institutional_holdings WHERE ticker=
 
 1. **Read this guide** ✓
 2. **Test with sample data**:
-   ```bash
-   # Use the template to understand the format
-   cat ai_data_template.py
+   ```cmd
+   REM Use the template to understand the format
+   type ai_data_template.py
    ```
 3. **Run your first collection**:
-   - Copy `AI_DATA_COLLECTION_PROMPT.txt`
+   - Open `AI_DATA_COLLECTION_PROMPT.txt` (type AI_DATA_COLLECTION_PROMPT.txt)
    - Run it in Claude/ChatGPT
-   - Save output to `ai_data_output.py`
+   - Save output to `ai_data_output.py` (notepad ai_data_output.py)
    - Run `python verify_ai_data.py`
    - Run `python ai_import.py`
 4. **Generate signals**:
-   ```bash
+   ```cmd
    python main.py --manual
    ```
 5. **Automate** (optional):
-   - Set daily reminder (06:00 ET)
-   - Or create a simple wrapper script
+   - Set up Windows Task Scheduler (see README.md)
+   - Create daily tasks for 06:00 ET and 21:00 ET
 
 ---
 

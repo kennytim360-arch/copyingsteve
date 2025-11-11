@@ -48,24 +48,31 @@ TICKER_UNIVERSE = {
 ### Prerequisites
 
 - Python 3.10+
-- SQLite3
+- Windows 10 or later
 
 ### Setup
 
-1. **Clone or extract the project**:
-```bash
+1. **Navigate to project folder**:
+```cmd
 cd critical_minerals
 ```
 
 2. **Install dependencies**:
-```bash
+```cmd
 pip install -r requirements.txt
 ```
 
 3. **Configure environment variables**:
-```bash
-# Create .env file
-cat > .env << EOF
+```cmd
+REM Copy the example file
+copy .env.example .env
+
+REM Edit .env with your settings (opens in Notepad)
+notepad .env
+```
+
+Edit the `.env` file with your settings:
+```
 # Discord webhook (optional)
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/YOUR_WEBHOOK_URL
 
@@ -76,23 +83,19 @@ SMTP_USERNAME=your_email@gmail.com
 SMTP_PASSWORD=your_app_password
 EMAIL_FROM=your_email@gmail.com
 EMAIL_TO=recipient@example.com
-
-# Database path (optional, defaults to critical_minerals.db)
-CRITICAL_MINERALS_DB_PATH=critical_minerals.db
-EOF
 ```
 
 4. **Initialize database**:
-```bash
+```cmd
 python -c "from database import init_database; init_database()"
 ```
 
 5. **Seed initial data** (Day 1 protocol):
-```bash
-# Seed with sample data for testing
+```cmd
+REM Seed with sample data for testing
 python seed.py --sample-data
 
-# Or seed with current date
+REM Or seed with current date
 python seed.py
 ```
 
@@ -153,14 +156,14 @@ with Database() as db:
 ### Manual Execution
 
 Generate signals on-demand:
-```bash
+```cmd
 python main.py --manual
 ```
 
 ### Scheduled Execution
 
 #### Daily Morning Routine (06:00 ET)
-```bash
+```cmd
 python main.py --daily-morning
 ```
 - Collects policy and velocity data
@@ -170,27 +173,37 @@ python main.py --daily-morning
 - Outputs JSON file
 
 #### Daily Evening Routine (21:00 ET)
-```bash
+```cmd
 python main.py --daily-evening
 ```
 - Collects institutional data
 - Updates signals if significant changes
 
 #### Data Collection Only
-```bash
+```cmd
 python main.py --collect-data
 ```
 
-### Cron Scheduling
+### Windows Task Scheduler
 
-Add to crontab (`crontab -e`):
-```bash
-# Daily morning (06:00 ET)
-0 6 * * * cd /path/to/critical_minerals && python main.py --daily-morning >> /var/log/critical_minerals.log 2>&1
+Create scheduled tasks for automatic execution:
 
-# Daily evening (21:00 ET)
-0 21 * * * cd /path/to/critical_minerals && python main.py --daily-evening >> /var/log/critical_minerals.log 2>&1
-```
+**Daily Morning Task (06:00 ET)**:
+1. Open Task Scheduler (Win + R, type `taskschd.msc`)
+2. Create Basic Task → Name: "Critical Minerals Morning"
+3. Trigger: Daily at 06:00 AM
+4. Action: Start a program
+   - Program: `python`
+   - Arguments: `main.py --daily-morning`
+   - Start in: `C:\path\to\critical_minerals`
+
+**Daily Evening Task (21:00 ET)**:
+1. Create Basic Task → Name: "Critical Minerals Evening"
+2. Trigger: Daily at 09:00 PM
+3. Action: Start a program
+   - Program: `python`
+   - Arguments: `main.py --daily-evening`
+   - Start in: `C:\path\to\critical_minerals`
 
 ## Scoring System
 
@@ -376,28 +389,29 @@ critical_minerals/
 ## Troubleshooting
 
 ### Database Issues
-```bash
-# Reset database
-rm critical_minerals.db
+```cmd
+REM Reset database
+del critical_minerals.db
 python -c "from database import init_database; init_database()"
 python seed.py --sample-data
 ```
 
 ### Alert Not Sending
-```bash
-# Check environment variables
-echo $DISCORD_WEBHOOK_URL
-echo $SMTP_SERVER
+```cmd
+REM Check environment variables (open .env file)
+notepad .env
 
-# Test Discord webhook
-curl -X POST $DISCORD_WEBHOOK_URL -H "Content-Type: application/json" -d '{"content": "Test message"}'
+REM Test Discord webhook using PowerShell
+powershell -Command "Invoke-RestMethod -Uri $env:DISCORD_WEBHOOK_URL -Method Post -ContentType 'application/json' -Body '{\"content\": \"Test message\"}'"
 ```
 
 ### Import Errors
-```bash
-# Ensure you're in the correct directory
+```cmd
+REM Ensure you're in the correct directory
 cd critical_minerals
-export PYTHONPATH="${PYTHONPATH}:$(pwd)"
+
+REM Run Python from the project directory
+python main.py --manual
 ```
 
 ## Contributing

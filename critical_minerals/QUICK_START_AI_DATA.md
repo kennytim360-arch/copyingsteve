@@ -3,8 +3,8 @@
 ## Daily 5-Minute Routine
 
 ### 1. Get the Prompt
-```bash
-cat AI_DATA_COLLECTION_PROMPT.txt
+```cmd
+type AI_DATA_COLLECTION_PROMPT.txt
 ```
 
 ### 2. Run in AI (Claude/ChatGPT/Grok)
@@ -13,14 +13,14 @@ cat AI_DATA_COLLECTION_PROMPT.txt
 - AI will search and format data for you
 
 ### 3. Save AI Output
-```bash
-nano ai_data_output.py
-# Paste the Python code from AI
-# Save (Ctrl+X, Y, Enter)
+```cmd
+notepad ai_data_output.py
 ```
+- Paste the Python code from AI
+- Save (File → Save or Ctrl+S)
 
 ### 4. Verify Data
-```bash
+```cmd
 python verify_ai_data.py
 ```
 - ✅ Checks URLs are accessible
@@ -28,7 +28,7 @@ python verify_ai_data.py
 - ✅ Flags low confidence entries
 
 ### 5. Import to Database
-```bash
+```cmd
 python ai_import.py
 ```
 - Imports policy events
@@ -36,7 +36,7 @@ python ai_import.py
 - Imports velocity events
 
 ### 6. Generate Signals
-```bash
+```cmd
 python main.py --manual
 ```
 - Calculates scores (0-110 points)
@@ -81,7 +81,7 @@ See **AI_DATA_COLLECTION_GUIDE.md** for:
 1. Read AI_DATA_COLLECTION_GUIDE.md (10 minutes)
 2. Run your first collection (follow steps above)
 3. Verify the imported data looks correct
-4. Set up daily routine (06:00 ET reminder)
+4. Set up Windows Task Scheduler for daily automation
 
 ---
 
@@ -89,3 +89,7 @@ See **AI_DATA_COLLECTION_GUIDE.md** for:
 - Setup: 10 minutes reading guide
 - Daily: 5-7 minutes data collection
 - Result: Production-ready signal generator with real data
+
+**Windows Paths:**
+- Use full paths in Task Scheduler: `C:\path\to\critical_minerals`
+- Python path: Usually `C:\Users\YourName\AppData\Local\Programs\Python\Python310\python.exe`
