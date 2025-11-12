@@ -6,20 +6,20 @@ import yaml
 from pathlib import Path
 import logging
 
-from scoring import (
+from core.scoring import (
     calculate_policy_score,
     calculate_institutional_score,
     calculate_velocity_score,
     calculate_bonus_score
 )
-from data.confidence import requires_manual_review
+from core.data.confidence import requires_manual_review
 
 logger = logging.getLogger(__name__)
 
 
 def load_config() -> Dict:
     """Load configuration from config.yaml."""
-    config_path = Path(__file__).parent.parent / 'config.yaml'
+    config_path = Path(__file__).parent.parent.parent / 'config' / 'config.yaml'
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
 

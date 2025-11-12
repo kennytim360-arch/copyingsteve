@@ -10,8 +10,11 @@ from pathlib import Path
 import logging
 import sys
 
-from database import Database, init_database
-from signals.generator import calculate_total_score, generate_signal
+# Add parent directory to path to import core modules
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from core.database import Database, init_database
+from core.signals.generator import calculate_total_score, generate_signal
 
 logging.basicConfig(
     level=logging.INFO,
@@ -22,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 def load_config() -> dict:
     """Load configuration from config.yaml."""
-    config_path = Path(__file__).parent / 'config.yaml'
+    config_path = Path(__file__).parent.parent / 'config' / 'config.yaml'
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
 

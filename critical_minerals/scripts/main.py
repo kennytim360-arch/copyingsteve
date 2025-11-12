@@ -16,13 +16,16 @@ from datetime import datetime
 from pathlib import Path
 import yaml
 
-from database import Database
-from data.scrapers import scrape_all_sources
-from signals.generator import generate_all_signals
-from signals.portfolio import check_replacement_opportunities
-from alerts.discord import send_discord_alert
-from alerts.email import send_email_alert
-from alerts.formatter import format_json_output, format_replacement_suggestions
+# Add parent directory to path to import core modules
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from core.database import Database
+from core.data.scrapers import scrape_all_sources
+from core.signals.generator import generate_all_signals
+from core.signals.portfolio import check_replacement_opportunities
+from core.alerts.discord import send_discord_alert
+from core.alerts.email import send_email_alert
+from core.alerts.formatter import format_json_output, format_replacement_suggestions
 
 # Setup logging
 logging.basicConfig(
@@ -38,7 +41,7 @@ logger = logging.getLogger(__name__)
 
 def load_config() -> dict:
     """Load configuration from config.yaml."""
-    config_path = Path(__file__).parent / 'config.yaml'
+    config_path = Path(__file__).parent.parent / 'config' / 'config.yaml'
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
 

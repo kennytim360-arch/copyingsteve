@@ -15,7 +15,10 @@ from datetime import datetime
 from pathlib import Path
 import logging
 
-from database import Database
+# Add parent directory to path to import core modules
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from core.database import Database
 
 logging.basicConfig(
     level=logging.INFO,
