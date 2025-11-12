@@ -6,6 +6,22 @@ A rules-based signal generator that scores 18 tickers across 4 tiers (Policy, In
 
 ---
 
+## 🚀 **NEW USER? START HERE!**
+
+### **Windows Users - Follow These Guides:**
+1. **`GETTING_STARTED.md`** - Complete step-by-step setup guide with exact commands
+2. **`QUICK_COMMANDS.md`** - Copy/paste command cheat sheet for daily use
+
+### **Quick Command (After Setup):**
+```cmd
+cd C:\Users\User\Desktop\copyingsteve\critical_minerals
+python scripts\main.py --manual
+```
+
+**First time setup? See `GETTING_STARTED.md` for detailed walkthrough!**
+
+---
+
 ## 📁 Project Structure
 
 ```
