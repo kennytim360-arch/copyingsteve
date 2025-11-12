@@ -17,7 +17,7 @@ REM 3. Initialize database
 python scripts\seed.py
 
 REM 4. Create AI output file
-notepad ai_data_output.py
+notepad scripts\ai_data_output.py
 ```
 
 Paste this into Notepad and save:
@@ -61,7 +61,7 @@ REM ========================================
 REM ========================================
 REM STEP 4: Open file to paste AI output
 REM ========================================
-notepad ai_data_output.py
+notepad scripts\ai_data_output.py
 
 REM In Notepad:
 REM - Press Ctrl+A (select all)
@@ -178,7 +178,7 @@ cd C:\Users\User\Desktop\copyingsteve\critical_minerals
 | File | Location | What It's For |
 |------|----------|---------------|
 | AI Prompt | `docs\AI_DATA_COLLECTION_PROMPT.txt` | Copy into AI daily |
-| Paste AI Output | `ai_data_output.py` | Paste AI's Python code here |
+| Paste AI Output | `scripts\ai_data_output.py` | Paste AI's Python code here |
 | Import Script | `scripts\ai_import.py` | Adds data to database |
 | Signal Generator | `scripts\main.py` | Creates buy/sell signals |
 | Results | `signals_*.json` | Your signal outputs |
@@ -203,7 +203,7 @@ cd C:\Users\User\Desktop\copyingsteve\critical_minerals
    echo Step 2: Copy the text above and paste into AI
    echo Step 3: Press any key when you have AI output ready...
    pause
-   notepad ai_data_output.py
+   notepad scripts\ai_data_output.py
    echo.
    echo Step 4: Verifying data...
    python scripts\verify_ai_data.py

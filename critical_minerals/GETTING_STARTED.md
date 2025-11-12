@@ -94,7 +94,7 @@ INFO - Seeding complete!
 
 ```cmd
 REM Create the file where you'll paste AI output
-notepad ai_data_output.py
+notepad scripts\ai_data_output.py
 ```
 
 **Paste this template and save:**
@@ -136,7 +136,7 @@ type docs\AI_DATA_COLLECTION_PROMPT.txt
 
 ```cmd
 REM Open the file again
-notepad ai_data_output.py
+notepad scripts\ai_data_output.py
 
 REM Delete ALL contents (Ctrl+A, Delete)
 REM Paste the Python code from AI
@@ -233,7 +233,7 @@ type docs\AI_DATA_COLLECTION_PROMPT.txt
 
 ### 5. Paste AI Output
 ```cmd
-notepad ai_data_output.py
+notepad scripts\ai_data_output.py
 REM Delete all contents (Ctrl+A, Delete)
 REM Paste AI's Python code
 REM Save and close
@@ -371,7 +371,7 @@ See `docs\TROUBLESHOOTING_AI_OUTPUT.md` for fixes.
 | What You Need | Where It Is | Command |
 |---------------|-------------|---------|
 | AI Prompt | `docs\AI_DATA_COLLECTION_PROMPT.txt` | `type docs\AI_DATA_COLLECTION_PROMPT.txt` |
-| Paste AI Output Here | `ai_data_output.py` (root) | `notepad ai_data_output.py` |
+| Paste AI Output Here | `scripts\ai_data_output.py` | `notepad scripts\ai_data_output.py` |
 | Import Script | `scripts\ai_import.py` | `python scripts\ai_import.py` |
 | Verify Script | `scripts\verify_ai_data.py` | `python scripts\verify_ai_data.py` |
 | Generate Signals | `scripts\main.py` | `python scripts\main.py --manual` |
@@ -386,11 +386,11 @@ See `docs\TROUBLESHOOTING_AI_OUTPUT.md` for fixes.
 ```
 C:\Users\User\Desktop\copyingsteve\critical_minerals\
 │
-├── 📄 ai_data_output.py          ← YOU PASTE AI OUTPUT HERE DAILY
 ├── 📄 critical_minerals.db        ← DATABASE (created automatically)
 ├── 📄 signals_*.json              ← OUTPUT FILES (created when you run main.py)
 │
 ├── 📁 scripts\                    ← YOUR OPERATIONAL SCRIPTS
+│   ├── ai_data_output.py          ← YOU PASTE AI OUTPUT HERE DAILY ⭐
 │   ├── main.py                    ← RUN THIS: python scripts\main.py --manual
 │   ├── ai_import.py               ← RUN THIS: python scripts\ai_import.py
 │   ├── verify_ai_data.py          ← RUN THIS: python scripts\verify_ai_data.py
